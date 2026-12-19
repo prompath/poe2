@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poe2"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+poe2 = "poe2.cli:main"
+
+[tool.setuptools]
+packages = ["poe2"]

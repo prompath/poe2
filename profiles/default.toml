@@ -1,0 +1,18 @@
+# Clear-model settings. Lines marked "assumed" are estimates, not game data.
+map_tier = 15            # area level = 64 + tier (poe2db)
+clear_weight = 0.7       # 0.7 = 70% map speed, 30% boss speed
+max_ehp_loss = 0.05      # upgrades that cost more than this share of EHP are ranked last
+
+# `poe2 calibrate --fit` adjusts these two
+packs_per_map = 40.0     # assumed
+travel_metres = 1200.0   # assumed
+
+pack_size = 8            # assumed
+pack_radius = 3.0        # assumed, metres
+rares_per_map = 8        # assumed
+base_speed = 3.7         # metres per second, from PoB's base_speed of 37
+
+# Life compared with a normal monster of the same level
+magic_life = 2.0         # assumed
+rare_life = 8.0          # assumed
+boss_life = 60.0         # assumed; only shifts boss seconds, not which item is better

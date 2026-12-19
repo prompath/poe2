@@ -39,7 +39,8 @@ CLAUDE.md             points to skills, names the current character
 - Output fields: hit damage, total/full DPS, crit, AoE radius, projectile/chain/fork/pierce counts, attack/cast speed, movement speed, life, ES, mana, resistances, armour, evasion, block, EHP / max-hit numbers.
 - Exact field names are taken from the PoB source during implementation.
 - Uncertain formulas in `poe2-mechanics` (armour constant, evasion, deflection, resist penalty, poison stacks) are checked against PoB's `CalcDefence.lua` / `CalcOffence.lua`, and the skill is corrected.
-- Requires LuaJIT from apt (`sudo apt install luajit`, run by the user). Python deps go in the project `.venv`.
+- Pinned to v0.26.0. PoE2 releases are the `v0.x` tags; `v1.4` and `v2.x` are PoE1 leftovers.
+- The apt LuaJIT cannot parse PoB's code, so `setup.sh` builds the commit PoB's Dockerfile pins. Python goes in the project `.venv`.
 
 ### trade.py: trade API
 Reference: `docs/research/apis.md` (endpoints, query shape and rate limits, checked against live requests and Exiled-Exchange-2 source).
@@ -88,6 +89,8 @@ All commands print JSON by default; `--table` prints a human-readable table.
 ### poe.ninja
 - poe.ninja's builds, profile and PoB routes are internal and Cloudflare-protected, so there's no CLI scraping.
 - The `poe2-ninja-builds` skill drives Claude in Chrome on demand: open `poe.ninja/poe2/builds` with filters, read the meta table, open characters, and copy the PoB export.
+- Copying: click the clipboard icon next to "Import code for Path of Building" (not the one next to the account name), read it with `wl-paste`, and save only if it decodes as a PoB code. Repeat per character to collect several builds.
+- Chrome must run with `--ozone-platform=x11`. Under native Wayland the page reports a successful copy, but simulated clicks never reach the system clipboard. The flag is ignored if Chrome is already running.
 - PoB codes are saved under `builds/` and compared via `poe2 calc` and `clear.py`.
 - Browsing stays at the scale of a person using the site, with no crawling.
 - Fallback: the user pastes PoB codes.
@@ -114,6 +117,4 @@ All commands print JSON by default; `--table` prints a human-readable table.
 - Crafting simulation.
 
 ## Open items for implementation
-- The user supplies the PoB code for JonathanDrakeShadow.
-- The Chrome extension must be connected before the poe.ninja skill can be tested.
-- The user runs `sudo apt install luajit`.
+- Check `poe2-mechanics` against the official patch notes through Chrome; the research agent could not load that page.
