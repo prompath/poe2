@@ -8,7 +8,7 @@ Sources: [KW] https://poe2db.tw/us/Keywords · [MXDEF] Maxroll Defence Guide, up
 Evasion roll (strikes/projectiles; entropy)  → evaded = no hit
 Block roll (strikes/projectiles)             → blocked = no damage, still stun
 Deflection roll                              → deflected = 40% less damage (hit + its damaging ailments)
-Armour (physical only by default)            → DR = A / (A + 12·D), cap 90%
+Armour (physical only by default)            → DR = A / (A + 10·D), cap 90%
 Resistances                                  → ele/chaos, cap 75% default (max 90%)
 Other DR / "less damage taken"
 Energy Shield absorbs → then Life  (MoM: mana before life)
@@ -18,15 +18,15 @@ Exact ordering of block vs evasion vs deflection is (unverified for 1.0.0c); def
 
 ## Armour
 
-`DR = Armour / (Armour + 12 × Damage)`, hard cap 90% [MXDEF] (multiplier was 10 in earlier patches per https://mobalytics.gg/poe-2/guides/armour).
+`DR = Armour / (Armour + 10 × Damage)`, hard cap 90%. **Sources conflict:** PoB 0.26.0 (2026-12-14, built for 1.0) uses 10; [MXDEF] says 12. The official notes show no change. This file uses 10 to match our calculator.
 
 | Armour needed vs hit D | DR |
 |---|---|
-| 6·D | 33% |
-| 12·D | 50% |
-| 24·D | 66% |
-| 36·D | 75% |
-| 108·D | 90% |
+| 5·D | 33% |
+| 10·D | 50% |
+| 20·D | 67% |
+| 30·D | 75% |
+| 90·D | 90% |
 
 Applies only to physical by default; strongest vs small hits [KW]. Iron Reflexes: converts all evasion to armour (https://poe2db.tw/us/Keystone).
 
@@ -35,10 +35,10 @@ Applies only to physical by default; strongest vs small hits [KW]. Iron Reflexes
 | Mechanic | Rule | Source |
 |---|---|---|
 | Evasion | avoid hit entirely; chance from your Evasion vs attacker Accuracy; strikes and projectiles (attacks & spells), not DoT | [KW][MXDEF] |
-| Hit chance formula | `hit = clamp(1.25·Acc / (Acc + 0.3·Eva), 5%, 100%)` → max evade 95% | (source predates 1.0.0; verify) https://mobalytics.gg/poe-2/guides/evasion |
+| Hit chance formula | monster hits you: `1 − 0.95·Eva / (Eva + 4·Acc)`; you hit monster: `1.25·Acc / (Acc + 0.3·Eva)`; both clamped to 5–100% | PoB 0.26.0 (2026-12-14, built for 1.0), CalcDefence.lua |
 | Entropy | evasion is deterministic-ish: chance-to-hit accumulates; ≥100 → hit lands | (source predates 1.0.0; verify) https://sportskeeda.com/mmo/exile-2-poe2-defense-resistance-guide-energy-shield-armor-evasion |
 | Deflection | separate roll; deflected hit takes 40% less damage | [KW] |
-| Deflection chance formula | `150·(1 − Acc/(Acc + 0.12·Deflection))` | (source predates 1.0.0; verify) https://mobalytics.gg/poe-2/guides/deflection |
+| Deflection chance formula | `150·(1 − Acc/(Acc + 0.12·Deflection))`, cap 95% | PoB 0.26.0 (2026-12-14, built for 1.0), CalcDefence.lua |
 | Sources | e.g. "Deflection Rating equal to 8% of Evasion Rating" passives | https://poe2db.tw/us/Deflection |
 | Glancing Blows | evade Unlucky, deflect Lucky | https://poe2db.tw/us/Keystone |
 
@@ -59,8 +59,8 @@ Applies only to physical by default; strongest vs small hits [KW]. Iron Reflexes
 |---|---|
 | Default max 75% ele & chaos; max-res mods up to 90% | [KW][MXDEF] |
 | Negative res increases damage taken | [MXDEF] |
-| Campaign penalty: −10% per act; endgame total −60% ele | [MXDEF] (its act-penalty text still mentions "Cruel", likely stale), https://poe2wiki.net/wiki/Resistance (source predates 1.0.0; verify) |
-| Chaos res has no campaign penalty | (unverified for 1.0.0c) |
+| Campaign penalty: −10% per act; endgame total −60% ele | PoB 0.26.0 (2026-12-14, built for 1.0): Act 1 0%, Act 2 −10% … Act 6 −50%, endgame −60% |
+| Chaos res has no campaign penalty | PoB 0.26.0 (2026-12-14, built for 1.0) |
 
 ## Energy Shield
 

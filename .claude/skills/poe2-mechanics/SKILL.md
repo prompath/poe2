@@ -11,6 +11,8 @@ description: Path of Exile 2 game-mechanics reference (patch 1.0.0c, Conquerors 
 - PoE2 changes fast. If today is well past 2026-12, re-check the patch first.
 
 **Rules for using this skill**
+- For numbers on a real build, run `poe2 calc` (see `poe2-pob`) instead of working formulas by hand.
+- Official 1.0.0 notes were keyword-searched through Chrome on 2026-12-19 for the topics below, not read in full. They confirm poison 4 s, bleed 8 s on monsters, and broken/sundered armour at 25% each, and show no change to the armour formula.
 - Assume nothing carries over from PoE1. Many PoE1 rules don't apply: crits don't auto-apply ailments, ES recharge differs, there are no links (supports go into skill-gem sockets), and Spirit replaces mana reservation.
 - Facts tagged *(unverified for 1.0.0c)* or *(source predates 1.0.0; verify)* are best-effort. Say so when they matter to the answer.
 - poe2db pages are undated datamined game text. Where they conflict with the 1.0.0 notes, the notes win. Example: the poe2db Charms page still says 3 slots, but 1.0 has 6.
@@ -52,11 +54,11 @@ Ailment Threshold for players is ½ Life. Chance and buildup come from hit damag
 
 | Layer | Formula / rule |
 |---|---|
-| Armour | `DR = A/(A + 12·Hit)`, cap 90%, physical only by default |
-| Evasion | Prevents the hit entirely. Uses entropy. Hit chance ≈ `1.25·Acc/(Acc+0.3·Eva)`, evade capped at 95% *(source predates 1.0.0; verify)* |
-| Deflection | On a deflect, the hit and its ailments deal 40% less damage. The chance formula is *(source predates 1.0.0; verify)* |
+| Armour | `DR = A/(A + 10·Hit)` in PoB 0.26.0 (2026-12-14, built for 1.0); Maxroll's 1.0 guide says 12. Cap 90%, physical only by default |
+| Evasion | Prevents the hit entirely. Uses entropy. Monsters hit you: `1 − 0.95·Eva/(Eva + 4·Acc)`. You hit monsters: `1.25·Acc/(Acc + 0.3·Eva)`. Both floor at 5% (PoB 0.26.0 (2026-12-14, built for 1.0)) |
+| Deflection | On a deflect, the hit and its ailments deal 40% less damage. Chance = `150·(1 − Acc/(Acc + 0.12·Deflection))`, cap 95% (PoB 0.26.0 (2026-12-14, built for 1.0)) |
 | Block | Negates hit damage but you still take the stun. Default max 50% |
-| Resists | Max 75% (90% hard cap). Campaign/endgame penalty −60% ele *(verify)* |
+| Resists | Max 75% (90% hard cap). Elemental penalty: 0% in Act 1, then −10% per act, −60% in endgame. None for chaos (PoB 0.26.0 (2026-12-14, built for 1.0)) |
 | Energy Shield | Recharge starts after 4 s without losing ES, then 12.5%/s. Chaos damage removes 2× ES. Bleed and poison bypass ES |
 | Thresholds | Ailment = ½ Life. Stun = max Life |
 | Mana | Regen 4%/s base. Leech works over 1 s and is capped at 40k damage per hit |

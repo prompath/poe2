@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import clear, pob, trade
@@ -85,7 +86,9 @@ def judge(result: dict, data: dict, profile: dict) -> dict:
 
 
 def cmd_calc(args, profile):
-    rows = {Path(b).stem: describe(pob.run(build_path(b)), profile) for b in args.builds}
+    with ThreadPoolExecutor(4) as pool:
+        loaded = pool.map(lambda b: pob.run(build_path(b)), args.builds)
+        rows = {Path(b).stem: describe(data, profile) for b, data in zip(args.builds, loaded)}
     if args.table and len(rows) > 1:
         keys = ["ascendancy", "level", "skill", *SUMMARY]
         table = [{"": k, **{name: row[k] for name, row in rows.items()}} for k in keys]
@@ -237,6 +240,27 @@ def cmd_calibrate(args, profile):
     return {"logged": args.map_time, "predicted": predicted}
 
 
+def cmd_save(args, _profile):
+    """Store the PoB code on the clipboard. Never prints what the clipboard held."""
+    clip = subprocess.run(["wl-paste", "-n"], capture_output=True, timeout=10).stdout.decode(errors="replace")
+    xml = pob.decode(clip)
+    path = pob.ROOT / "builds" / f"{args.name}.txt"
+    others = [p.stem for p in path.parent.glob("*.txt") if p != path and p.read_text().strip() == clip.strip()]
+    if others:
+        raise ValueError(f"the clipboard still holds the same build as '{others[0]}': copy again")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(clip.strip() + "\n")
+    tag = re.search(r"<Build [^>]*>", xml)[0]
+    return {"saved": str(path.relative_to(pob.ROOT)),
+            **{k: re.search(rf'{k}="([^"]*)"', tag)[1] for k in ("className", "ascendClassName", "level")}}
+
+
+def build_name(text: str) -> str:
+    if not re.fullmatch(r"[\w-]{1,60}", text):
+        raise argparse.ArgumentTypeError("use letters, digits, - and _ only")
+    return text
+
+
 def cmd_doctor(_args, _profile):
     def git(*a):
         return subprocess.run(["git", "-C", str(pob.POB), *a], capture_output=True, text=True, timeout=30).stdout
@@ -291,6 +315,8 @@ def main():
     p.add_argument("--tier", type=int, choices=range(1, 17), metavar="1-16")
     p.add_argument("--notes", default="")
     p.add_argument("--fit", action="store_true")
+    p = command("save", cmd_save, "save the PoB code on the clipboard to builds/NAME.txt")
+    p.add_argument("name", type=build_name)
     command("doctor", cmd_doctor, "check versions")
 
     args = parser.parse_args()

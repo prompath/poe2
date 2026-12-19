@@ -3,3 +3,5 @@ __pycache__/
 .cache/
 vendor/luajit/
 *.egg-info/
+# other players' builds stay local; force-add your own
+builds/

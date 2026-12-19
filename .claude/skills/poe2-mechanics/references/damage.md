@@ -42,7 +42,7 @@ Source: [MXD]. Marginal value of another "increased" falls as the pool grows; "m
 |---|---|---|
 | Base crit chance (attacks) | weapon's local crit chance | [MXD] |
 | Base crit chance (spells) | per-skill gem value (e.g. Spark 9%) | [MXD] |
-| Effective chance | base × (1 + Σ increased crit chance); cap 100% (cap unverified for 1.0.0c) | [MXD] |
+| Effective chance | base × (1 + Σ increased crit chance); cap 100% (PoB 0.26.0 (2026-12-14, built for 1.0)) | [MXD] |
 | "+X% to Critical Hit Chance" | adds to base (e.g. Critical Weakness: +1% to *Total* crit per stack, max 10, 8 s in 1.0) | [PN] |
 | Crit Damage Bonus | default +100%; "+X% to CDB" adds; "increased CDB" multiplies the bonus | [KW][MXD] |
 | Lucky crit | rolled twice, better result kept | [KW] |

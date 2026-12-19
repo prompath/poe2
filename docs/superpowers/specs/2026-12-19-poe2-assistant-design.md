@@ -55,6 +55,7 @@ Reference: `docs/research/apis.md` (endpoints, query shape and rate limits, chec
   - Fetch at most N results per search (default 20).
 - Disk cache with a 10-minute TTL for search and fetch responses.
 - Cheap first-pass prices from poe.ninja economy endpoints, which are public.
+- Searches without a login reject weighted groups and large queries. `upgrades` takes the mods PoB values most and asks for at least N of them, loosening N until enough items qualify.
 - Mod text → stat id: build the table from `/data/stats` by replacing numbers with `#`, as Exiled-Exchange-2 does.
 
 ### clear.py: clear and boss model (formula-based)
@@ -80,7 +81,8 @@ Reference: `docs/research/apis.md` (endpoints, query shape and rate limits, chec
 - `poe2 calc <build>`
 - `poe2 swap <build> --slot S --item <text|file>`
 - `poe2 price <item text>`
-- `poe2 upgrades <build> --slot S --query q.json [--budget 5div] [--limit 20]`: search, fetch, swap each result, score with clear.py, and print a table of Δ map time, Δ boss time to kill, Δ EHP, price and gain per divine.
+- `poe2 save <name>`: store the PoB code on the clipboard, after checking it.
+- `poe2 upgrades <build> --slot S [--query q.json] [--budget 5div] [--limit 20]`: search, fetch, swap each result, score with clear.py, and print a table of Δ map time, Δ boss time to kill, Δ EHP, price and gain per divine.
 - `poe2 calibrate ...`
 - `poe2 doctor`: checks the PoB submodule tag, the current league from `/data/leagues`, and the patch tags in the skills.
 

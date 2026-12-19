@@ -61,7 +61,7 @@ Total: 26 ascendancies + Abyssal Lich variant.
 | Respec costs gold (scales with level/depth); attribute nodes refunded at 50% off | [TREE] |
 | 1.0 removed: most crit chance; max Endurance/Frenzy/Power charge nodes (+2 nodes now +1); Bleed/Poison/Incision/Armour Break/Blind/Daze/Impale sources | [PN] |
 | 1.0: radius jewels' radius reduced 30% | [PN] |
-| Ascendancy points from Trials (count unverified for 1.0.0c; historically 8) | https://maxroll.gg/poe2/getting-started/trials-of-ascendancy |
+| Ascendancy points from Trials (8, PoB 0.26.0 (2026-12-14, built for 1.0)) | https://maxroll.gg/poe2/getting-started/trials-of-ascendancy |
 
 ## Keystones (main tree) — full text at [KS]
 

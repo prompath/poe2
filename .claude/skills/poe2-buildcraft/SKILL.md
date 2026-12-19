@@ -29,6 +29,9 @@ Much PoE2 content online is from Early Access (0.1-0.5.x) and is wrong for 1.0+.
 | What is popular/strong right now (date-stamped) | `references/meta-1.0.0c.md` |
 | Reading and comparing a poe.ninja character / PoB | `references/poe-ninja.md` |
 | Exact gem/item/mod/passive data | `poe2db-lookup` skill |
+| Real numbers for a build, or testing an item | `poe2-pob` skill |
+| Prices and finding upgrades | `poe2-trade` skill |
+| Collecting other players' builds | `poe2-ninja-builds` skill |
 
 ## The build-making process players actually use
 

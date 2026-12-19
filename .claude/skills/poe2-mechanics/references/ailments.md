@@ -18,7 +18,7 @@ Sources: [KW] https://poe2db.tw/us/Keywords · [PN] official 1.0.0 notes https:/
 | Ignite (fire) | 20% of the inflicting hit's fire damage /s | 5 s | Flammability: 1% per 5% of Ailment Threshold dealt as fire; Flammability stacks (each instance 8 s) up to 100% | only highest active (unverified for 1.0.0c) | https://poe2db.tw/us/Ignite |
 | Bleeding (phys) | 30% of pre-mitigation phys hit /s (1.0, was 15%) | 5 s players / 8 s non-players | needs explicit bleed chance; phys doesn't bleed inherently | each instance aggravated independently; only highest active (unverified) | https://poe2db.tw/us/Bleeding [PN] |
 | — moving / Aggravated | +100% extra damage (aggravated = always counts as moving) | | | | https://poe2db.tw/us/Bleeding |
-| Poison (chaos) | 20% of pre-mitigation phys + chaos hit /s | 4 s (1.0, was 2) | needs explicit chance | default limit of active poisons per target; "+1 of your Poisons at the same time" mods raise it (base limit unverified) | https://poe2db.tw/us/Poison |
+| Poison (chaos) | 20% of pre-mitigation phys + chaos hit /s | 4 s (1.0, was 2) | needs explicit chance | default limit of active poisons per target; "+1 of your Poisons at the same time" mods raise it (base limit 1, PoB 0.26.0) | https://poe2db.tw/us/Poison |
 | Necrotic Poison | — | — | gas clouds | doesn't count toward poison limit; can't spread | https://poe2db.tw/us/Poison [PN] |
 
 Bleed and Poison bypass Energy Shield (hit Life directly) — https://poe2db.tw/us/Energy_Shield. Chaos Inoculation grants immunity to Bleeding — https://poe2db.tw/us/Keystone. Crimson Assault keystone: bleeds aggravated, base duration 1 s, 50% more magnitude.
@@ -29,7 +29,7 @@ Related: Festering Wounds: poison 2% more effect per wound, up to 20, 8 s (8 s s
 
 | Ailment | Effect | Duration | How applied | Source |
 |---|---|---|---|---|
-| Shock | target takes 20% increased damage | 4 s players / 8 s non-players (since 0.3.0) | chance 1% per 4% of Ailment Threshold dealt as lightning (ratio unverified for 1.0.0c; ignite uses 1 per 5) | [KW], https://poe2db.tw/us/Shock |
+| Shock | target takes 20% increased damage | 4 s players / 8 s non-players (since 0.3.0) | chance 1% per 4% of Ailment Threshold dealt as lightning (PoB 0.26.0 uses the same 25%; ignite uses 1 per 5) | [KW], https://poe2db.tw/us/Shock |
 | Chill | Slow; magnitude from chilling damage vs Elemental Ailment Threshold; min 30% (smaller ignored), default max 50% | 2 s players / 8 s non-players | any cold hit, no chance roll | https://poe2db.tw/us/Chill |
 | Freeze | cannot move or act | 4 s non-players / 2 s players | cold hits build Freeze buildup until full | [KW] |
 | Electrocute | interrupts, prevents all actions | 5 s default (duration unverified vs players) | lightning **cannot** build it by default; needs a skill/support/rune (e.g. Electrocute support, "Lightning Damage Electrocutes") | [KW], https://poe2db.tw/us/Electrocute |
