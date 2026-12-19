@@ -149,6 +149,13 @@ Made up mod 5"""
 
 
 class Ranking(unittest.TestCase):
+    def test_wanted_mods_need_half_of_best_roll(self):
+        data = {"query": {"stats": [{"filters": [{"id": i} for i in ("a", "implicit", *"bcdefghijk")]}]},
+                "bestRolls": {i: 30 for i in "abcdefghijk"}}
+        mods = cli.wanted_mods(data)
+        self.assertEqual(mods[0], {"id": "a", "value": {"min": 15.0}})
+        self.assertEqual([m["id"] for m in mods], list("abcdefgh"))
+
     def test_fragile_unwearable_and_broken_items_sink(self):
         rows = [{"error": "x"}, {"score_pct": 9, "notes": "costs too much EHP"}, {"score_pct": 8, "notes": "needs 90 Str, you have 59"},
                 {"score_pct": 1, "notes": ""}, {"score_pct": 2, "notes": ""}]

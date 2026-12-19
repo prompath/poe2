@@ -108,7 +108,7 @@ if job.slot then
 		generator.requesterCallback = function(_, q, e) query, err = q, e end
 		generator:StartQuery(slot, {
 			statWeights = job.weights, includeMirrored = true, maxLevel = build.characterLevel,
-			maxPrice = job.maxPrice, maxPriceType = job.maxPriceType, jewelType = "Base",
+			jewelType = "Base",
 		})
 		while generator.calcContext.co do
 			local co = generator.calcContext.co
@@ -116,6 +116,12 @@ if job.slot then
 			if generator.calcContext.co == co and coroutine.status(co) == "dead" then break end
 		end
 		out.query, out.queryError = query, err or (not query and "PoB cannot generate a search for this slot") or nil
+		-- Best roll of each mod on this item type, to tell good rolls from bad ones
+		out.bestRolls = {}
+		for _, mod in pairs(generator.modData.Explicit) do
+			local range = mod[generator.calcContext.itemCategory]
+			if range and mod.tradeMod then out.bestRolls[mod.tradeMod.id] = range.max end
+		end
 	end
 end
 

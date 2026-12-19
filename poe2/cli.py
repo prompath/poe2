@@ -123,25 +123,50 @@ def rank_key(row: dict, sort: str):
     return (1 if blocked else 0, -(row.get(sort) if row.get(sort) is not None else -1e9))
 
 
-def cmd_upgrades(args, profile):
-    build, league = build_path(args.build), args.league or trade.current_league()
-    amount, currency = args.budget or (None, None)
+def wanted_mods(data: dict) -> list[dict]:
+    """PoB's most valuable mods for this slot, each asking for at least a decent roll."""
+    filters = []
+    for f in data["query"]["stats"][0]["filters"]:
+        best = data["bestRolls"].get(f["id"]) or 0
+        if best > 0:
+            filters.append({"id": f["id"], "value": {"min": round(best * 0.5, 1)}})
+    # The site rejects bigger queries, and PoB's own weighted ones, unless you are logged in
+    return filters[:8]
+
+
+def find_items(args, profile, build, league) -> dict:
+    def send(query):
+        if args.budget:
+            amount, currency = args.budget
+            rates = trade.currency_rates(league)
+            # With no currency named, the site compares every listing by its exalted value
+            query.setdefault("filters", {}).setdefault("trade_filters", {}).setdefault("filters", {})["price"] = {
+                "max": round(amount * rates[currency] / rates["exalted"], 1)}
+        return trade.search(league, query, {"price": "asc"})
+
     if args.query:
         query = json.loads(arg_text(args.query))
-        query = query.get("query", query)
-    else:
-        w = profile["clear_weight"]
-        weights = [{"stat": "FullDPS", "weightMult": 1.0}, {"stat": "TotalEHP", "weightMult": 2.0 if args.sort == "ehp" else 0.5},
-                   {"stat": "EffectiveMovementSpeedMod", "weightMult": w}]
-        data = pob.run(build, slot=args.slot, weights=weights, maxPrice=amount, maxPriceType=currency)
-        if data.get("queryError"):
-            raise pob.PobError(data["queryError"])
-        query = data["query"]
-    if amount:
-        query.setdefault("filters", {}).setdefault("trade_filters", {"filters": {}})["filters"]["price"] = {
-            "max": amount, "option": currency}
-    weighted = any(group.get("type") == "weight" for group in query.get("stats", [])[:1])
-    found = trade.search(league, query, {"statgroup.0": "desc"} if weighted else {"price": "asc"})
+        return send(query.get("query", query))
+    weights = [{"stat": "FullDPS", "weightMult": 1.0}, {"stat": "TotalEHP", "weightMult": 2.0 if args.sort == "ehp" else 0.5},
+               {"stat": "EffectiveMovementSpeedMod", "weightMult": profile["clear_weight"]}]
+    data = pob.run(build, slot=args.slot, weights=weights)
+    if data.get("queryError"):
+        raise pob.PobError(data["queryError"])
+    filters = wanted_mods(data)
+    if not filters:
+        raise pob.PobError(f"PoB found no mods worth searching for in {args.slot}")
+    # Strictest first: the fewer items qualify, the better they are
+    for need in range(min(6, len(filters)), 0, -1):
+        query = data["query"] | {"stats": [{"type": "count", "value": {"min": need}, "filters": filters}]}
+        found = send(query)
+        if len(found["result"]) >= args.limit:
+            break
+    return found
+
+
+def cmd_upgrades(args, profile):
+    build, league = build_path(args.build), args.league or trade.current_league()
+    found = find_items(args, profile, build, league)
     listings = trade.fetch(found, args.limit)
     if not listings:
         return {"link": trade.link(league, found), "total": found.get("total"), "items": []}
