@@ -263,13 +263,15 @@ def build_name(text: str) -> str:
 
 def cmd_doctor(_args, _profile):
     def git(*a):
+        if not (pob.POB / ".git").exists():
+            return ""  # git would fall back to this repo
         return subprocess.run(["git", "-C", str(pob.POB), *a], capture_output=True, text=True, timeout=30).stdout
 
     # v1.4 and v2 tags are leftovers from the PoE1 repo
     tags = re.findall(r"refs/tags/(v0\.\d+\.\d+)$", git("ls-remote", "--tags", "--refs", "origin"), re.M)
     newest = max(tags, key=lambda t: [int(n) for n in t[1:].split(".")], default="unknown (offline?)")
     report = {"luajit": "ok" if pob.LUAJIT.exists() else "missing: run ./setup.sh",
-              "pob": git("describe", "--tags").strip() or "missing: run ./setup.sh", "newest_pob": newest}
+              "pob": git("describe", "--tags", "--always").strip() or "missing: run ./setup.sh", "newest_pob": newest}
     try:
         report["league"] = trade.current_league()
     except trade.TradeError as e:
